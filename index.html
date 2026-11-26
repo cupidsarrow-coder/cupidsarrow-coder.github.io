@@ -351,7 +351,22 @@ h1:focus{outline:none}
       <div class="kicker">husna@uw:~$ ls ./projects</div>
       <h1 id="h-projects">projects</h1>
       <p class="lead">Things I'm building and learning, from early ideas to hands-on practice.</p>
-      <div class="grid3" style="margin-top:20px">
+      <div class="grid2" style="margin-top:20px;gap:26px">
+        <article class="card proj" style="box-shadow:6px 6px 0 var(--yellow)">
+          <div class="thumb px" style="background:var(--white);font-size:18px;line-height:1.25;gap:6px;justify-content:center">
+            <div style="display:flex;justify-content:space-between;gap:8px"><span>CDC aging data</span><span>284,142 rows</span></div>
+            <div style="display:flex;justify-content:space-between;gap:8px;color:var(--muted)"><span>− missing values</span><span>−91,334 (32%)</span></div>
+            <div style="border-top:2px solid var(--ink);padding-top:4px;display:flex;justify-content:space-between;gap:8px"><span>+ NIMHD death rates</span><span>joined by state</span></div>
+            <div style="height:12px;border:2px solid var(--ink);display:flex"><span style="width:68%;background:var(--yellow);border-right:2px solid var(--ink)"></span><span style="flex:1;background:var(--pink-lt)"></span></div>
+          </div>
+          <div class="in">
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><h2>Alzheimer's Disease Mortality Analysis</h2><span class="tag p">group project</span></div>
+            <p style="margin:0;font-size:15px;line-height:1.5">A five-person INFO 201 project exploring how Alzheimer's-related health outcomes differ by gender, race and state. My part: finding the datasets and cleaning them.</p>
+            <ul style="margin:0;padding-left:18px;font-size:14px;line-height:1.6"><li>Sourced the CDC's Alzheimer's Disease and Healthy Aging data and NIMHD state death rates</li><li>Removed 91,334 rows with missing values and dropped repeated columns</li><li>Split a mixed category column into separate gender and race columns, then joined both datasets by state</li></ul>
+            <div style="display:flex;flex-wrap:wrap;gap:6px"><span class="chip" style="font-size:13px;padding:2px 8px">R</span><span class="chip" style="font-size:13px;padding:2px 8px">dplyr</span><span class="chip" style="font-size:13px;padding:2px 8px">R Markdown</span></div>
+            <div class="px" style="font-size:19px;color:var(--muted)">status: completed · Spring 2026</div>
+          </div>
+        </article>
         <article class="card proj">
           <div class="thumb" style="background:var(--pink-lt)">
             <div class="card px" style="height:28px;display:flex;align-items:center;padding:0 8px;font-size:18px;color:var(--muted)">⌕ happening now…</div>
@@ -411,7 +426,7 @@ h1:focus{outline:none}
       <div class="kicker">husna@uw:~$ ./toolkit --list</div>
       <h1 id="h-skills">skills</h1>
       <div class="grid2" style="margin-top:20px">
-        <div class="card skill" style="box-shadow:6px 6px 0 var(--yellow)"><div class="bar y">data.exe</div><div class="chips"><span class="chip">R</span><span class="chip">tidyverse</span><span class="chip">ggplot2</span><span class="chip">R Markdown</span></div></div>
+        <div class="card skill" style="box-shadow:6px 6px 0 var(--yellow)"><div class="bar y">data.exe</div><div class="chips"><span class="chip">R</span><span class="chip">dplyr</span><span class="chip">tidyverse</span><span class="chip">ggplot2</span><span class="chip">R Markdown</span><span class="chip">Data cleaning</span><span class="chip">Joining datasets</span></div></div>
         <div class="card skill" style="box-shadow:6px 6px 0 var(--lav)"><div class="bar" style="background:var(--lav)">security.exe</div><div class="chips"><span class="chip">Ethical hacking labs (HackerDNA)</span></div></div>
         <div class="card skill" style="box-shadow:6px 6px 0 var(--pink)"><div class="bar p">people.exe</div><div class="chips"><span class="chip">Outreach &amp; partnerships</span><span class="chip">Front desk &amp; scheduling</span><span class="chip">Professional email</span><span class="chip">Reporting to student government</span></div></div>
         <div class="card skill" style="box-shadow:6px 6px 0 var(--paper)"><div class="bar" style="background:var(--paper)">languages.exe</div><div class="chips"><span class="chip">English · fluent</span><span class="chip">Kiswahili · fluent</span></div></div>
@@ -426,7 +441,7 @@ h1:focus{outline:none}
       <div class="paperdoc">
         <h3>HUSNA CHEPKEMBOI</h3>
         <div style="font-size:12px;color:var(--muted);margin-top:2px">Seattle, WA · linkedin.com/in/husna-chepkemboi-64349144a · github.com/cupidsarrow-coder</div>
-        <div class="sec"><b>EDUCATION</b><div class="ln"><span>University of Washington, Informatics (iSchool)</span><span>exp. June 2029</span></div></div><div class="sec"><b>LEADERSHIP</b><div class="ln"><span>Director of Outreach, BINFO club</span><span>2026 – now</span></div><div class="ln"><span>ASUW Senator, Community Advisory Liaison</span><span>2025 – 2026</span></div></div><div class="sec"><b>EXPERIENCE</b><div class="ln"><span>Front Desk Student Associate, UW Advising</span><span>2026 – now</span></div><div class="ln"><span>Hospital Volunteer, MultiCare Mother Baby Unit</span><span>2024 – 2025</span></div><div class="ln"><span>Phlebotomy Competitor, HOSA WA State</span><span>2024</span></div></div><div class="sec"><b>PROJECTS</b><div class="ln"><span>Hacking labs, HackerDNA</span><span>ongoing</span></div><div class="ln"><span>Campus Events Finder</span><span>concept</span></div></div><div class="sec"><b>SKILLS</b><div class="ln"><span>R · tidyverse · ggplot2 · R Markdown</span><span>data</span></div><div class="ln"><span>English · Kiswahili</span><span>languages</span></div></div>
+        <div class="sec"><b>EDUCATION</b><div class="ln"><span>University of Washington, Informatics (iSchool)</span><span>exp. June 2029</span></div></div><div class="sec"><b>LEADERSHIP</b><div class="ln"><span>Director of Outreach, BINFO club</span><span>2026 – now</span></div><div class="ln"><span>ASUW Senator, Community Advisory Liaison</span><span>2025 – 2026</span></div></div><div class="sec"><b>EXPERIENCE</b><div class="ln"><span>Front Desk Student Associate, UW Advising</span><span>2026 – now</span></div><div class="ln"><span>Hospital Volunteer, MultiCare Mother Baby Unit</span><span>2024 – 2025</span></div><div class="ln"><span>Phlebotomy Competitor, HOSA WA State</span><span>2024</span></div></div><div class="sec"><b>PROJECTS</b><div class="ln"><span>Alzheimer's Disease Mortality Analysis, INFO 201</span><span>2026</span></div><div class="ln"><span>Hacking labs, HackerDNA</span><span>ongoing</span></div><div class="ln"><span>Campus Events Finder</span><span>concept</span></div></div><div class="sec"><b>SKILLS</b><div class="ln"><span>R · tidyverse · ggplot2 · R Markdown</span><span>data</span></div><div class="ln"><span>English · Kiswahili</span><span>languages</span></div></div>
       </div>
       <div style="display:flex;flex-direction:column;gap:18px;padding-top:8px">
         <div class="kicker">husna@uw:~$ open resume.pdf</div>
