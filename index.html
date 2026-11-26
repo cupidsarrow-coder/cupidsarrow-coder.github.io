@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Husna.os — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=VT323&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: playful, personal, a little nerdy
+   IDEA: the portfolio is a retro computer desktop, "Husna.os"
+   PICTURE: windows on a dotted purple desktop, pixel icons and stickers
+   COLOUR and TYPE: deep purple, white, pink, yellow; VT323 pixel font + Space Grotesk
+   LAYOUT: icons on the left open windows; taskbar with music player at the bottom */
+
+/* ===== 1. COLORS (change these to re-theme the whole site) ===== */
+:root{
+  --plum:#2A1240;     /* desktop background */
+  --plum-dot:#43205F; /* background dots */
+  --ink:#1C0A2B;      /* outlines and dark text */
+  --white:#FFFFFF;
+  --paper:#FFF8FC;    /* window background */
+  --pink:#FF9ECF;
+  --pink-lt:#FFD1E8;
+  --yellow:#FFE45C;
+  --lav:#C9A7FF;
+  --lav-dk:#B98CFF;
+  --lav-lt:#D9C2FF;
+  --muted:#6B3FA0;    /* purple text for labels */
+  --pixel:'VT323', monospace;
+  --sans:'Space Grotesk', system-ui, sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{font:16px/1.55 var(--sans);color:var(--plum);background-color:var(--plum);
+  background-image:radial-gradient(var(--plum-dot) 1.5px,transparent 1.5px);background-size:22px 22px;overflow-x:clip}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+.px{font-family:var(--pixel)}
+
+/* ===== 2. ANIMATIONS ===== */
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -8px}}
+@keyframes twinkle{0%,100%{scale:1;opacity:1}50%{scale:.7;opacity:.55}}
+@keyframes pulse{0%,100%{scale:1}15%{scale:1.15}30%{scale:1}45%{scale:1.1}}
+@keyframes flutter{0%,100%{scale:1 1;translate:0 0}25%{scale:.55 1}50%{scale:1 1;translate:0 -10px}75%{scale:.55 1}}
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+@keyframes nudge{0%,100%{translate:0 0}50%{translate:6px 0}}
+@keyframes eq{0%,100%{height:5px}50%{height:22px}}
+@keyframes load{0%{width:8%}100%{width:92%}}
+@keyframes fill{from{width:0}to{width:100%}}
+@keyframes appear{from{opacity:0;translate:0 12px}to{opacity:1;translate:0 0}}
+@keyframes pop{from{opacity:0;scale:.96}to{opacity:1;scale:1}}
+.a-bob{animation:bob 3s ease-in-out infinite}
+.a-twinkle{animation:twinkle 1.8s ease-in-out infinite}
+.a-pulse{animation:pulse 1.6s ease-in-out infinite}
+.a-flutter{animation:flutter 1.2s ease-in-out infinite}
+.a-blink{animation:blink 1s steps(1) infinite}
+.a-nudge{animation:nudge 1s ease-in-out infinite}
+.a-load{animation:load 3.5s ease-in-out infinite alternate}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
+
+/* ===== 3. COVER (boot-up screen) ===== */
+#boot{position:fixed;inset:0;z-index:50;background:var(--ink);color:var(--white);display:flex;align-items:center;justify-content:center;padding:24px;overflow:auto}
+#boot[hidden]{display:none}
+.boot-in{width:min(760px,100%);display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center}
+.boot-logo{font-family:var(--pixel);font-size:clamp(44px,8vw,64px);color:var(--yellow);line-height:1}
+.boot-bar{width:min(520px,100%);height:30px;border:3px solid var(--white);padding:4px;display:flex}
+.boot-bar span{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,var(--pink) 0 22px,var(--ink) 22px 26px);animation:fill 2.6s steps(16) .2s forwards}
+.boot-log{font-family:var(--pixel);font-size:21px;line-height:1.35;color:var(--lav);text-align:left;width:min(520px,100%)}
+.boot-welcome{display:flex;flex-direction:column;align-items:center;gap:18px;margin-top:6px;animation:appear .6s ease-out 2.8s both}
+.boot-welcome h1{margin:0;font-size:clamp(40px,7vw,72px);line-height:1.02;letter-spacing:-2px;text-wrap:balance}
+.boot-welcome p{margin:0;color:#EBDDF7;font-size:18px}
+.enter{text-decoration:none;display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:0 30px;background:var(--yellow);color:var(--ink);border:3px solid var(--white);box-shadow:6px 6px 0 var(--pink);font-family:var(--pixel);font-size:32px;cursor:pointer}
+.enter:hover{translate:-2px -2px;box-shadow:8px 8px 0 var(--pink)}
+.boot-foot{font-family:var(--pixel);font-size:20px;color:var(--lav)}
+
+/* ===== 4. MENU BAR + TASKBAR ===== */
+.menubar{position:sticky;top:0;z-index:20;height:36px;background:var(--paper);border-bottom:2px solid var(--ink);display:flex;align-items:center;gap:24px;padding:0 20px;font-family:var(--pixel);font-size:22px;white-space:nowrap;overflow:hidden}
+.menubar b{font-weight:700}
+.menubar .right{margin-left:auto}
+.taskbar{position:fixed;left:0;right:0;bottom:0;z-index:30;height:64px;background:var(--paper);border-top:2px solid var(--ink);display:flex;align-items:center;gap:12px;padding:6px 16px}
+.start{background:var(--ink);color:var(--yellow);text-decoration:none;padding:9px 16px;font-family:var(--pixel);font-size:22px;border:2px solid var(--ink)}
+.chip-open{border:2px solid var(--ink);padding:6px 12px;font-family:var(--pixel);font-size:20px;background:var(--pink)}
+.player{margin-left:auto;display:flex;align-items:center;gap:12px;border:2px solid var(--ink);background:var(--white);padding:3px 14px 3px 3px;min-height:52px}
+.play{width:44px;height:44px;border:2px solid var(--ink);background:var(--yellow);font-family:var(--pixel);font-size:24px;cursor:pointer;padding:0}
+.np{display:flex;flex-direction:column;line-height:1.05}
+.np .px{font-size:17px;color:var(--muted)}
+.np b{font-size:13px;font-weight:500}
+.eq{display:flex;align-items:flex-end;gap:3px;height:24px;width:38px}
+.eq i{width:6px;height:5px;background:var(--pink-lt);border:1.5px solid var(--ink)}
+.playing .eq i{background:var(--pink);animation:eq .9s ease-in-out infinite}
+.playing .eq i:nth-child(2){animation-delay:.3s}.playing .eq i:nth-child(3){animation-delay:.15s}.playing .eq i:nth-child(4){animation-delay:.45s}
+
+/* ===== 5. DESKTOP (home screen) ===== */
+.desk{position:relative;max-width:1440px;margin:0 auto;padding:28px 32px 150px;display:grid;grid-template-columns:120px minmax(0,1.3fr) minmax(0,.85fr);gap:36px 44px;align-items:start}
+.icons{grid-row:span 3;display:flex;flex-direction:column;gap:14px;align-items:center}
+.icon{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:110px;padding:8px 6px;color:var(--white);text-decoration:none;font-family:var(--pixel);font-size:22px;border:2px solid transparent}
+.icon:hover,.icon:focus-visible{background:rgba(255,255,255,.08);border-color:var(--pink)}
+.icon:hover svg{animation:bob .8s ease-in-out infinite}
+.win{background:var(--paper);border:2px solid var(--ink);box-shadow:8px 8px 0 var(--pink);color:var(--plum)}
+.bar{min-height:36px;display:flex;align-items:center;gap:8px;padding:0 8px 0 12px;border-bottom:2px solid var(--ink);font-family:var(--pixel);font-size:22px}
+.dot{width:14px;height:14px;border:2px solid var(--ink);background:var(--paper)}
+.term{background:var(--ink);box-shadow:8px 8px 0 var(--pink)}
+.term .bar{background:var(--pink);color:var(--ink)}
+.term-body{padding:22px 26px 26px;font-family:var(--pixel);font-size:26px;line-height:1.3;color:#EBDDF7}
+.prompt{color:var(--yellow)}
+.term h2{font-family:var(--sans);font-size:clamp(44px,6vw,64px);font-weight:700;line-height:1.05;color:var(--white);margin:8px 0 4px;letter-spacing:-1px}
+.cursor{display:inline-block;width:12px;height:24px;background:var(--yellow);vertical-align:-3px;margin-left:6px}
+.photo{margin:14px;height:300px;background:var(--pink-lt);border:2px dashed var(--plum);display:flex;align-items:center;justify-content:center;font-family:var(--pixel);font-size:24px;border-radius:3px;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover}
+.list{margin:0;padding:14px 20px 16px 38px;font-size:16px;line-height:1.55}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:16px}
+.chip{border:2px solid var(--ink);background:var(--white);padding:4px 10px;font-size:15px;font-weight:500}
+.sticky{background:var(--yellow);border:2px solid var(--ink);padding:14px 18px;rotate:-3deg;font-family:var(--pixel);font-size:24px;line-height:1.2;color:var(--ink);align-self:center}
+.row2{display:grid;grid-template-columns:minmax(0,.55fr) minmax(0,1fr);gap:28px;align-items:center}
+.hint{display:flex;flex-direction:column;align-items:flex-start;gap:4px;pointer-events:none}
+.hint span{border:2px solid var(--ink);padding:4px 10px;font-family:var(--pixel);font-size:20px;color:var(--ink);line-height:1.1}
+.music-hint{margin-left:auto;font-family:var(--pixel);font-size:20px;color:var(--ink);display:flex;align-items:center;gap:6px}
+.music-hint span{background:var(--lav);border:2px solid var(--ink);padding:2px 10px}
+.music-hint+.player{margin-left:0}
+h1:focus{outline:none}
+.sticker{position:absolute;pointer-events:none}
+
+/* ===== 6. WINDOWS (the pages that open) ===== */
+.layer{position:fixed;inset:36px 0 64px;z-index:25;display:flex;align-items:flex-start;justify-content:center;padding:28px 24px;overflow:auto;background:rgba(28,10,43,.35)}
+.layer[hidden]{display:none}
+.page{width:min(1160px,100%);animation:pop .25s ease-out}
+.page[hidden]{display:none}
+.page .bar{min-height:40px;font-size:24px}
+.wt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.close-hint{margin-left:auto;font-size:20px}
+.x{width:44px;height:32px;display:flex;align-items:center;justify-content:center;background:var(--paper);border:2px solid var(--ink);text-decoration:none;font-size:22px;color:var(--ink)}
+.x:hover{background:var(--yellow)}
+.body{padding:26px clamp(18px,3.5vw,40px) 34px}
+.kicker{font-family:var(--pixel);font-size:22px;color:var(--muted)}
+.page h1{margin:4px 0 0;font-size:clamp(36px,5vw,52px);line-height:1;letter-spacing:-1px;text-wrap:balance}
+.lead{font-size:17px;line-height:1.6;max-width:70ch;margin:14px 0 0}
+.tag{display:inline-block;border:2px solid var(--ink);padding:1px 8px;font-family:var(--pixel);font-size:18px;color:var(--ink)}
+.y{background:var(--yellow)}.p{background:var(--pink)}.l{background:var(--lav-lt)}.w{background:var(--white)}
+.card{background:var(--white);border:2px solid var(--ink)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+
+/* about */
+.about{display:grid;grid-template-columns:320px minmax(0,1fr);gap:40px}
+.idcard dl{margin:14px 0 0;border:2px solid var(--ink);background:var(--white);font-size:15px}
+.idcard dl div{display:flex;gap:12px;padding:9px 14px;border-bottom:2px solid var(--ink)}
+.idcard dl div:last-child{border-bottom:0;background:var(--yellow)}
+.idcard dt{width:100px;white-space:nowrap;flex:none;font-family:var(--pixel);font-size:20px;color:var(--muted)}
+.idcard dd{margin:0;font-weight:500}
+.idcard .photo{margin:0}
+.mission{padding:16px 18px;box-shadow:6px 6px 0 var(--ink)}
+.mission b{display:block;font-size:20px;margin:4px 0 6px}
+
+/* projects */
+.proj{display:flex;flex-direction:column;box-shadow:6px 6px 0 var(--pink)}
+.thumb{height:150px;border-bottom:2px solid var(--ink);padding:16px;display:flex;flex-direction:column;gap:8px}
+.proj .in{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px}
+.proj h2{margin:0;font-size:21px}
+.soon{border-style:dashed;background:var(--paper);box-shadow:none;align-items:center;justify-content:center;text-align:center;gap:14px;padding:28px}
+.loadbar{width:220px;max-width:100%;height:20px;border:2px solid var(--ink);background:var(--white);display:flex}
+.loadbar span{background:var(--pink);border-right:2px solid var(--ink)}
+
+/* experience */
+.log{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-direction:column;gap:12px}
+.log li{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:20px;align-items:start;padding:12px 18px}
+.log .when{font-family:var(--pixel);font-size:20px;line-height:1.2}
+.log h2{margin:0;font-size:19px}
+.log .org{font-size:14px;color:var(--muted);margin:1px 0 4px}
+.log p{margin:0;font-size:14.5px;line-height:1.5}
+
+/* skills */
+.skill .bar{min-height:34px;font-size:22px}
+
+/* resume */
+.resume{display:grid;grid-template-columns:440px minmax(0,1fr);gap:44px;align-items:start}
+.paperdoc{background:var(--white);border:2px solid var(--ink);box-shadow:6px 6px 0 var(--plum);padding:26px 28px}
+.paperdoc h3{margin:0;font-size:22px;letter-spacing:1px}
+.paperdoc .sec{margin-top:12px}
+.paperdoc .sec>b{display:block;font-size:11px;letter-spacing:1px;border-bottom:1.5px solid var(--ink);padding-bottom:2px;margin-bottom:5px}
+.paperdoc .ln{display:flex;justify-content:space-between;gap:10px;font-size:12px;line-height:1.5}
+.paperdoc .ln span:last-child{color:var(--muted);white-space:nowrap}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;background:var(--yellow);border:2px solid var(--ink);box-shadow:5px 5px 0 var(--ink);color:var(--ink);text-decoration:none;font-family:var(--pixel);font-size:26px}
+.btn:hover{translate:-2px -2px;box-shadow:7px 7px 0 var(--ink)}
+
+/* contact */
+.links{display:flex;flex-direction:column;gap:14px;margin-top:18px}
+.link{display:flex;align-items:center;gap:16px;padding:12px 16px;text-decoration:none;color:var(--ink)}
+.link:hover{translate:-2px -2px}
+.badge{width:44px;height:44px;flex:none;display:flex;align-items:center;justify-content:center;border:2px solid var(--ink);font-family:var(--pixel);font-size:24px}
+.link .t{display:flex;flex-direction:column}
+.link .t .px{font-size:20px;color:var(--muted)}
+.link .t b{font-size:17px;font-weight:500;overflow-wrap:anywhere}
+
+/* ===== 7. SMALLER SCREENS ===== */
+@media (max-width:1000px){
+  .desk{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:20px 16px 160px}
+  .icons{grid-row:auto;grid-column:1/-1;flex-direction:row;flex-wrap:wrap;justify-content:center}
+  .icons-hint,.sticker{display:none}
+  .term{grid-column:1/-1}
+  .about,.resume{grid-template-columns:minmax(0,1fr)}
+  .grid3{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:640px){
+  .desk{grid-template-columns:minmax(0,1fr)}
+  .row2,.grid2{grid-template-columns:minmax(0,1fr)}
+  .icon{min-width:96px;font-size:20px}
+  .menubar .opt{display:none}
+  .log li{grid-template-columns:minmax(0,1fr)}
+  .layer{padding:10px 8px}
+  .close-hint{display:none}
+  .np,.chip-open,.music-hint{display:none!important}
+  .music-hint+.player{margin-left:auto}
+  .page .bar{font-size:20px}
+  .start{font-size:20px;padding:8px 12px}
+  .player{padding-right:8px}
+  .term-body{font-size:22px}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= COVER PAGE ================= -->
+<section id="boot" aria-label="Welcome">
+  <div class="boot-in">
+    <div class="boot-logo">◆ Husna.os</div>
+    <div class="px" style="font-size:26px;color:#EBDDF7">starting up<span class="a-blink">…</span></div>
+    <div class="boot-bar" aria-hidden="true"><span></span></div>
+    <div class="boot-log">&gt; loading curiosity.exe ........ ok<br>&gt; loading projects/ ............. ok<br>&gt; loading lofi_beats.mp3 ........ ok</div>
+    <div class="boot-welcome">
+      <h1>welcome to my portfolio</h1>
+      <p>Husna · Informatics @ UW iSchool</p>
+      <a class="enter" href="#desktop">▶ enter</a>
+    </div>
+    <div class="boot-foot">best viewed on a computer ♡</div>
+  </div>
+  <svg aria-hidden="true" width="56" height="56" viewBox="0 0 7.4 7.4" shape-rendering="crispEdges" class="sticker a-bob" style="left: 15%; top: 18%; rotate: 0deg; animation-delay: 0.00s"><rect x="3.35" y="0.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="3.35" y="1.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="2.35" y="2.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="3.35" y="2.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="4.35" y="2.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="0.35" y="3.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="1.35" y="3.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="2.35" y="3.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="3.35" y="3.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="4.35" y="3.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="5.35" y="3.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="6.35" y="3.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="2.35" y="4.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="3.35" y="4.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="4.35" y="4.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="3.35" y="5.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="3.35" y="6.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="3" y="0" width="1" height="1" fill="#FFE45C"></rect><rect x="3" y="1" width="1" height="1" fill="#FFE45C"></rect><rect x="2" y="2" width="1" height="1" fill="#FFE45C"></rect><rect x="3" y="2" width="1" height="1" fill="#FFE45C"></rect><rect x="4" y="2" width="1" height="1" fill="#FFE45C"></rect><rect x="0" y="3" width="1" height="1" fill="#FFE45C"></rect><rect x="1" y="3" width="1" height="1" fill="#FFE45C"></rect><rect x="2" y="3" width="1" height="1" fill="#FFE45C"></rect><rect x="3" y="3" width="1" height="1" fill="#FFFFFF"></rect><rect x="4" y="3" width="1" height="1" fill="#FFE45C"></rect><rect x="5" y="3" width="1" height="1" fill="#FFE45C"></rect><rect x="6" y="3" width="1" height="1" fill="#FFE45C"></rect><rect x="2" y="4" width="1" height="1" fill="#FFE45C"></rect><rect x="3" y="4" width="1" height="1" fill="#FFE45C"></rect><rect x="4" y="4" width="1" height="1" fill="#FFE45C"></rect><rect x="3" y="5" width="1" height="1" fill="#FFE45C"></rect><rect x="3" y="6" width="1" height="1" fill="#FFE45C"></rect></svg>
+  <svg aria-hidden="true" width="72" height="48" viewBox="0 0 9.4 6.4" shape-rendering="crispEdges" class="sticker a-twinkle" style="left: 80%; top: 17%; rotate: 8deg; animation-delay: 0.37s"><rect x="2.35" y="0.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="3.35" y="0.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="5.35" y="0.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="6.35" y="0.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="1.35" y="1.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="2.35" y="1.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="3.35" y="1.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="4.35" y="1.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="5.35" y="1.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="6.35" y="1.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="7.35" y="1.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="1.35" y="2.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="2.35" y="2.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="3.35" y="2.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="4.35" y="2.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="5.35" y="2.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="6.35" y="2.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="7.35" y="2.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="2.35" y="3.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="3.35" y="3.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="4.35" y="3.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="5.35" y="3.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="6.35" y="3.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="3.35" y="4.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="4.35" y="4.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="5.35" y="4.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="4.35" y="5.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="2" y="0" width="1" height="1" fill="#FF9ECF"></rect><rect x="3" y="0" width="1" height="1" fill="#FF9ECF"></rect><rect x="5" y="0" width="1" height="1" fill="#FF9ECF"></rect><rect x="6" y="0" width="1" height="1" fill="#FF9ECF"></rect><rect x="1" y="1" width="1" height="1" fill="#FF9ECF"></rect><rect x="2" y="1" width="1" height="1" fill="#FFFFFF"></rect><rect x="3" y="1" width="1" height="1" fill="#FF9ECF"></rect><rect x="4" y="1" width="1" height="1" fill="#FF9ECF"></rect><rect x="5" y="1" width="1" height="1" fill="#FF9ECF"></rect><rect x="6" y="1" width="1" height="1" fill="#FF9ECF"></rect><rect x="7" y="1" width="1" height="1" fill="#FF9ECF"></rect><rect x="1" y="2" width="1" height="1" fill="#FF9ECF"></rect><rect x="2" y="2" width="1" height="1" fill="#FF9ECF"></rect><rect x="3" y="2" width="1" height="1" fill="#FF9ECF"></rect><rect x="4" y="2" width="1" height="1" fill="#FF9ECF"></rect><rect x="5" y="2" width="1" height="1" fill="#FF9ECF"></rect><rect x="6" y="2" width="1" height="1" fill="#FF9ECF"></rect><rect x="7" y="2" width="1" height="1" fill="#FF9ECF"></rect><rect x="2" y="3" width="1" height="1" fill="#FF9ECF"></rect><rect x="3" y="3" width="1" height="1" fill="#FF9ECF"></rect><rect x="4" y="3" width="1" height="1" fill="#FF9ECF"></rect><rect x="5" y="3" width="1" height="1" fill="#FF9ECF"></rect><rect x="6" y="3" width="1" height="1" fill="#FF9ECF"></rect><rect x="3" y="4" width="1" height="1" fill="#FF9ECF"></rect><rect x="4" y="4" width="1" height="1" fill="#FF9ECF"></rect><rect x="5" y="4" width="1" height="1" fill="#FF9ECF"></rect><rect x="4" y="5" width="1" height="1" fill="#FF9ECF"></rect></svg>
+  <svg aria-hidden="true" width="81" height="63" viewBox="0 0 9.4 7.4" shape-rendering="crispEdges" class="sticker a-flutter" style="left: 80%; top: 68%; rotate: -8deg; animation-delay: 0.74s"><rect x="0.35" y="0.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="1.35" y="0.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="7.35" y="0.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="8.35" y="0.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="0.35" y="1.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="1.35" y="1.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="2.35" y="1.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="6.35" y="1.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="7.35" y="1.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="8.35" y="1.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="0.35" y="2.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="1.35" y="2.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="2.35" y="2.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="3.35" y="2.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="4.35" y="2.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="5.35" y="2.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="6.35" y="2.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="7.35" y="2.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="8.35" y="2.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="1.35" y="3.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="2.35" y="3.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="3.35" y="3.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="4.35" y="3.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="5.35" y="3.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="6.35" y="3.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="7.35" y="3.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="2.35" y="4.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="3.35" y="4.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="4.35" y="4.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="5.35" y="4.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="6.35" y="4.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="1.35" y="5.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="2.35" y="5.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="3.35" y="5.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="4.35" y="5.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="5.35" y="5.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="6.35" y="5.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="7.35" y="5.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="1.35" y="6.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="2.35" y="6.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="6.35" y="6.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="7.35" y="6.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="0" y="0" width="1" height="1" fill="#C9A7FF"></rect><rect x="1" y="0" width="1" height="1" fill="#C9A7FF"></rect><rect x="7" y="0" width="1" height="1" fill="#C9A7FF"></rect><rect x="8" y="0" width="1" height="1" fill="#C9A7FF"></rect><rect x="0" y="1" width="1" height="1" fill="#C9A7FF"></rect><rect x="1" y="1" width="1" height="1" fill="#FFFFFF"></rect><rect x="2" y="1" width="1" height="1" fill="#C9A7FF"></rect><rect x="6" y="1" width="1" height="1" fill="#C9A7FF"></rect><rect x="7" y="1" width="1" height="1" fill="#FFFFFF"></rect><rect x="8" y="1" width="1" height="1" fill="#C9A7FF"></rect><rect x="0" y="2" width="1" height="1" fill="#C9A7FF"></rect><rect x="1" y="2" width="1" height="1" fill="#C9A7FF"></rect><rect x="2" y="2" width="1" height="1" fill="#C9A7FF"></rect><rect x="3" y="2" width="1" height="1" fill="#C9A7FF"></rect><rect x="4" y="2" width="1" height="1" fill="#1C0A2B"></rect><rect x="5" y="2" width="1" height="1" fill="#C9A7FF"></rect><rect x="6" y="2" width="1" height="1" fill="#C9A7FF"></rect><rect x="7" y="2" width="1" height="1" fill="#C9A7FF"></rect><rect x="8" y="2" width="1" height="1" fill="#C9A7FF"></rect><rect x="1" y="3" width="1" height="1" fill="#C9A7FF"></rect><rect x="2" y="3" width="1" height="1" fill="#C9A7FF"></rect><rect x="3" y="3" width="1" height="1" fill="#C9A7FF"></rect><rect x="4" y="3" width="1" height="1" fill="#1C0A2B"></rect><rect x="5" y="3" width="1" height="1" fill="#C9A7FF"></rect><rect x="6" y="3" width="1" height="1" fill="#C9A7FF"></rect><rect x="7" y="3" width="1" height="1" fill="#C9A7FF"></rect><rect x="2" y="4" width="1" height="1" fill="#C9A7FF"></rect><rect x="3" y="4" width="1" height="1" fill="#C9A7FF"></rect><rect x="4" y="4" width="1" height="1" fill="#1C0A2B"></rect><rect x="5" y="4" width="1" height="1" fill="#C9A7FF"></rect><rect x="6" y="4" width="1" height="1" fill="#C9A7FF"></rect><rect x="1" y="5" width="1" height="1" fill="#FFE45C"></rect><rect x="2" y="5" width="1" height="1" fill="#FFE45C"></rect><rect x="3" y="5" width="1" height="1" fill="#C9A7FF"></rect><rect x="4" y="5" width="1" height="1" fill="#1C0A2B"></rect><rect x="5" y="5" width="1" height="1" fill="#C9A7FF"></rect><rect x="6" y="5" width="1" height="1" fill="#FFE45C"></rect><rect x="7" y="5" width="1" height="1" fill="#FFE45C"></rect><rect x="1" y="6" width="1" height="1" fill="#FFE45C"></rect><rect x="2" y="6" width="1" height="1" fill="#FFE45C"></rect><rect x="6" y="6" width="1" height="1" fill="#FFE45C"></rect><rect x="7" y="6" width="1" height="1" fill="#FFE45C"></rect></svg>
+  <svg aria-hidden="true" width="72" height="56" viewBox="0 0 9.4 7.4" shape-rendering="crispEdges" class="sticker a-twinkle" style="left: 16%; top: 70%; rotate: -6deg; animation-delay: 1.11s"><rect x="4.35" y="0.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="3.35" y="1.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="4.35" y="1.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="5.35" y="1.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="0.35" y="2.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="1.35" y="2.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="2.35" y="2.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="3.35" y="2.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="4.35" y="2.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="5.35" y="2.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="6.35" y="2.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="7.35" y="2.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="8.35" y="2.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="1.35" y="3.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="2.35" y="3.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="3.35" y="3.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="4.35" y="3.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="5.35" y="3.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="6.35" y="3.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="7.35" y="3.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="2.35" y="4.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="3.35" y="4.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="4.35" y="4.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="5.35" y="4.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="6.35" y="4.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="1.35" y="5.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="2.35" y="5.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="3.35" y="5.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="5.35" y="5.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="6.35" y="5.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="7.35" y="5.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="1.35" y="6.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="7.35" y="6.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="4" y="0" width="1" height="1" fill="#FFE45C"></rect><rect x="3" y="1" width="1" height="1" fill="#FFE45C"></rect><rect x="4" y="1" width="1" height="1" fill="#FFE45C"></rect><rect x="5" y="1" width="1" height="1" fill="#FFE45C"></rect><rect x="0" y="2" width="1" height="1" fill="#FFE45C"></rect><rect x="1" y="2" width="1" height="1" fill="#FFE45C"></rect><rect x="2" y="2" width="1" height="1" fill="#FFE45C"></rect><rect x="3" y="2" width="1" height="1" fill="#FFE45C"></rect><rect x="4" y="2" width="1" height="1" fill="#FFE45C"></rect><rect x="5" y="2" width="1" height="1" fill="#FFE45C"></rect><rect x="6" y="2" width="1" height="1" fill="#FFE45C"></rect><rect x="7" y="2" width="1" height="1" fill="#FFE45C"></rect><rect x="8" y="2" width="1" height="1" fill="#FFE45C"></rect><rect x="1" y="3" width="1" height="1" fill="#FFE45C"></rect><rect x="2" y="3" width="1" height="1" fill="#FFE45C"></rect><rect x="3" y="3" width="1" height="1" fill="#FFE45C"></rect><rect x="4" y="3" width="1" height="1" fill="#FFFFFF"></rect><rect x="5" y="3" width="1" height="1" fill="#FFE45C"></rect><rect x="6" y="3" width="1" height="1" fill="#FFE45C"></rect><rect x="7" y="3" width="1" height="1" fill="#FFE45C"></rect><rect x="2" y="4" width="1" height="1" fill="#FFE45C"></rect><rect x="3" y="4" width="1" height="1" fill="#FFE45C"></rect><rect x="4" y="4" width="1" height="1" fill="#FFE45C"></rect><rect x="5" y="4" width="1" height="1" fill="#FFE45C"></rect><rect x="6" y="4" width="1" height="1" fill="#FFE45C"></rect><rect x="1" y="5" width="1" height="1" fill="#FFE45C"></rect><rect x="2" y="5" width="1" height="1" fill="#FFE45C"></rect><rect x="3" y="5" width="1" height="1" fill="#FFE45C"></rect><rect x="5" y="5" width="1" height="1" fill="#FFE45C"></rect><rect x="6" y="5" width="1" height="1" fill="#FFE45C"></rect><rect x="7" y="5" width="1" height="1" fill="#FFE45C"></rect><rect x="1" y="6" width="1" height="1" fill="#FFE45C"></rect><rect x="7" y="6" width="1" height="1" fill="#FFE45C"></rect></svg>
+  <svg aria-hidden="true" width="35" height="35" viewBox="0 0 5.4 5.4" shape-rendering="crispEdges" class="sticker a-bob" style="left: 87%; top: 45%; rotate: 0deg; animation-delay: 1.48s"><rect x="2.35" y="0.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="2.35" y="1.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="0.35" y="2.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="1.35" y="2.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="2.35" y="2.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="3.35" y="2.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="4.35" y="2.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="2.35" y="3.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="2.35" y="4.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="2" y="0" width="1" height="1" fill="#FF9ECF"></rect><rect x="2" y="1" width="1" height="1" fill="#FF9ECF"></rect><rect x="0" y="2" width="1" height="1" fill="#FF9ECF"></rect><rect x="1" y="2" width="1" height="1" fill="#FF9ECF"></rect><rect x="2" y="2" width="1" height="1" fill="#FFFFFF"></rect><rect x="3" y="2" width="1" height="1" fill="#FF9ECF"></rect><rect x="4" y="2" width="1" height="1" fill="#FF9ECF"></rect><rect x="2" y="3" width="1" height="1" fill="#FF9ECF"></rect><rect x="2" y="4" width="1" height="1" fill="#FF9ECF"></rect></svg>
+  <svg aria-hidden="true" width="30" height="30" viewBox="0 0 5.4 5.4" shape-rendering="crispEdges" class="sticker a-twinkle" style="left: 10%; top: 46%; rotate: 0deg; animation-delay: 0.35s"><rect x="2.35" y="0.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="2.35" y="1.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="0.35" y="2.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="1.35" y="2.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="2.35" y="2.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="3.35" y="2.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="4.35" y="2.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="2.35" y="3.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="2.35" y="4.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="2" y="0" width="1" height="1" fill="#FF9ECF"></rect><rect x="2" y="1" width="1" height="1" fill="#FF9ECF"></rect><rect x="0" y="2" width="1" height="1" fill="#FF9ECF"></rect><rect x="1" y="2" width="1" height="1" fill="#FF9ECF"></rect><rect x="2" y="2" width="1" height="1" fill="#FFFFFF"></rect><rect x="3" y="2" width="1" height="1" fill="#FF9ECF"></rect><rect x="4" y="2" width="1" height="1" fill="#FF9ECF"></rect><rect x="2" y="3" width="1" height="1" fill="#FF9ECF"></rect><rect x="2" y="4" width="1" height="1" fill="#FF9ECF"></rect></svg>
+</section>
+
+<!-- ================= MENU BAR ================= -->
+<header class="menubar">
+  <b>◆ Husna.os</b>
+  <span class="opt">File</span><span class="opt">View</span><span class="opt">Go</span><span class="opt">Help</span>
+  <span class="right"><span class="opt">Seattle, WA · </span><span id="clock">--:--</span></span>
+</header>
+
+<!-- ================= DESKTOP (home screen) ================= -->
+<main class="desk" id="home">
+  <nav class="icons" aria-label="Portfolio sections">
+    <a class="icon" href="#about"><svg width="64" height="52" viewBox="0 0 16 13" aria-hidden="true" shape-rendering="crispEdges"><rect x="0.5" y="1" width="15" height="11" fill="#FF9ECF" stroke="#1C0A2B" stroke-width="0.6"></rect><rect x="2" y="3" width="4.5" height="5.5" fill="#FFD1E8" stroke="#1C0A2B" stroke-width="0.5"></rect><rect x="3.5" y="4" width="1.5" height="1.5" fill="#1C0A2B"></rect><rect x="2.8" y="6" width="3" height="1.8" fill="#1C0A2B"></rect><rect x="8" y="4" width="6" height="1" fill="#1C0A2B"></rect><rect x="8" y="6.5" width="4.5" height="1" fill="#1C0A2B"></rect><rect x="2" y="10" width="12" height="0.8" fill="#FFFFFF"></rect></svg>about_me</a>
+    <a class="icon" href="#projects"><svg width="64" height="56" viewBox="0 0 16 14" aria-hidden="true" shape-rendering="crispEdges"><rect x="0.5" y="0.5" width="15" height="9.5" fill="#FFE45C" stroke="#1C0A2B" stroke-width="0.6"></rect><rect x="2" y="2" width="12" height="6.5" fill="#2A1240"></rect><rect x="3" y="3" width="3" height="0.8" fill="#FF9ECF"></rect><rect x="3" y="4.8" width="5" height="0.8" fill="#FFFFFF"></rect><rect x="3" y="6.5" width="1.2" height="1.2" fill="#FFE45C"></rect><rect x="6.5" y="10" width="3" height="2" fill="#F2C500" stroke="#1C0A2B" stroke-width="0.5"></rect><rect x="3.5" y="12" width="9" height="1.5" fill="#FFE45C" stroke="#1C0A2B" stroke-width="0.5"></rect></svg>projects</a>
+    <a class="icon" href="#experience"><svg width="64" height="52" viewBox="0 0 16 13" aria-hidden="true" shape-rendering="crispEdges"><rect x="5" y="0.5" width="6" height="3" fill="none" stroke="#1C0A2B" stroke-width="0.8"></rect><rect x="0.5" y="3" width="15" height="9.5" fill="#B98CFF" stroke="#1C0A2B" stroke-width="0.6"></rect><rect x="0.5" y="7" width="15" height="0.8" fill="#1C0A2B"></rect><rect x="6.8" y="6" width="2.4" height="3" fill="#FFE45C" stroke="#1C0A2B" stroke-width="0.5"></rect></svg>experience</a>
+    <a class="icon" href="#skills"><svg width="56" height="54" viewBox="0 0 16 15.5" aria-hidden="true"><polygon points="8,0.6 10.2,5.3 15.4,5.8 11.5,9.3 12.6,14.5 8,11.8 3.4,14.5 4.5,9.3 0.6,5.8 5.8,5.3" fill="#FF9ECF" stroke="#1C0A2B" stroke-width="0.7" stroke-linejoin="round"></polygon><rect x="6.2" y="5.6" width="1.4" height="1.4" fill="#FFFFFF"></rect></svg>skills</a>
+    <a class="icon" href="#resume"><svg width="56" height="56" viewBox="0 0 14 14" aria-hidden="true" shape-rendering="crispEdges"><path d="M0.5 0.5h11l2 2v11h-13z" fill="#B98CFF" stroke="#1C0A2B" stroke-width="0.6"></path><rect x="3" y="0.5" width="7" height="4" fill="#FFFFFF" stroke="#1C0A2B" stroke-width="0.5"></rect><rect x="7.5" y="1.2" width="1.5" height="2.6" fill="#1C0A2B"></rect><rect x="2" y="7" width="10" height="6.5" fill="#FFF8FC" stroke="#1C0A2B" stroke-width="0.5"></rect><rect x="3.2" y="8.6" width="7.6" height="0.8" fill="#FF9ECF"></rect><rect x="3.2" y="10.4" width="5.5" height="0.8" fill="#2A1240"></rect></svg>resume.pdf</a>
+    <a class="icon" href="#contact"><svg width="40" height="60" viewBox="0 0 10 15" aria-hidden="true" shape-rendering="crispEdges"><rect x="0.5" y="0.5" width="9" height="6.5" fill="#FF9ECF" stroke="#1C0A2B" stroke-width="0.5"></rect><rect x="1.8" y="1.6" width="6.4" height="4.2" fill="#2A1240"></rect><rect x="2.6" y="2.5" width="2.2" height="0.7" fill="#FFE45C"></rect><rect x="2.6" y="3.9" width="3.8" height="0.7" fill="#FFFFFF"></rect><rect x="1.5" y="7" width="7" height="1" fill="#B98CFF" stroke="#1C0A2B" stroke-width="0.4"></rect><rect x="0.5" y="8" width="9" height="6.5" fill="#FF9ECF" stroke="#1C0A2B" stroke-width="0.5"></rect><rect x="3.6" y="8.8" width="2.8" height="1.2" fill="#FFE45C" stroke="#1C0A2B" stroke-width="0.3"></rect><rect x="1.6" y="10.7" width="1.6" height="0.9" fill="#FFFFFF" stroke="#1C0A2B" stroke-width="0.25"></rect><rect x="4.2" y="10.7" width="1.6" height="0.9" fill="#FFFFFF" stroke="#1C0A2B" stroke-width="0.25"></rect><rect x="6.8" y="10.7" width="1.6" height="0.9" fill="#FFFFFF" stroke="#1C0A2B" stroke-width="0.25"></rect><rect x="1.6" y="12.1" width="1.6" height="0.9" fill="#FFFFFF" stroke="#1C0A2B" stroke-width="0.25"></rect><rect x="4.2" y="12.1" width="1.6" height="0.9" fill="#FFFFFF" stroke="#1C0A2B" stroke-width="0.25"></rect><rect x="6.8" y="12.1" width="1.6" height="0.9" fill="#FFFFFF" stroke="#1C0A2B" stroke-width="0.25"></rect><rect x="1.6" y="13.4" width="1.6" height="0.9" fill="#FFFFFF" stroke="#1C0A2B" stroke-width="0.25"></rect><rect x="4.2" y="13.4" width="1.6" height="0.9" fill="#FFFFFF" stroke="#1C0A2B" stroke-width="0.25"></rect><rect x="6.8" y="13.4" width="1.6" height="0.9" fill="#FFFFFF" stroke="#1C0A2B" stroke-width="0.25"></rect></svg>contact</a>
+    <div class="hint icons-hint a-bob" style="margin-top:14px">
+      <span style="margin-left:40px;border:0;padding:0"><svg aria-hidden="true" width="24" height="28" viewBox="0 0 6 7" shape-rendering="crispEdges"><path d="M2 7h2v-4h2v-1h-1v-1h-1v-1h-2v1h-1v1h-1v1h2z" fill="#FF9ECF" stroke="#1C0A2B" stroke-width="0.4"></path></svg></span>
+      <span style="background:var(--pink)">click an icon<br>to open a page!</span>
+    </div>
+  </nav>
+
+  <section class="win term" aria-label="Intro">
+    <div class="bar"><span class="dot"></span><span class="dot"></span><span style="margin-left:6px">terminal — welcome.sh</span></div>
+    <div class="term-body">
+      <div><span class="prompt">husna@uw:~$</span> whoami</div>
+      <h2>Husna</h2>
+      <div style="margin-bottom:16px">Informatics student @ University of Washington iSchool</div>
+      <div><span class="prompt">husna@uw:~$</span> cat mission.txt</div>
+      <div style="margin-bottom:16px">&gt; making information more accessible<br>&gt; keeping people's information secure</div>
+      <div><span class="prompt">husna@uw:~$</span> ./open_to --summer-2027</div>
+      <div>internships in data science · cybersecurity · UX · health data<span class="cursor a-blink"></span></div>
+    </div>
+  </section>
+
+  <section class="win" aria-label="Photo" style="box-shadow:8px 8px 0 var(--yellow)">
+    <div class="bar">me.jpg</div>
+    <!-- EDIT: to add your photo, put me.jpg next to this file and replace the text below with <img src="me.jpg" alt="Husna"> -->
+    <div class="photo">photo coming soon ♡</div>
+  </section>
+
+  <div class="row2">
+    <div class="sticky">speaks:<br>English · Kiswahili</div>
+    <section class="win" aria-label="Toolkit" style="box-shadow:8px 8px 0 var(--ink)">
+      <div class="bar">toolkit.exe</div>
+      <div class="chips"><span class="chip">R</span><span class="chip">tidyverse</span><span class="chip">ggplot2</span><span class="chip">R Markdown</span><span class="chip">ethical hacking labs</span></div>
+    </section>
+  </div>
+
+  <section class="win" aria-label="Currently" style="background:var(--white)">
+    <div class="bar" style="background:var(--yellow)">currently.txt</div>
+    <ul class="list">
+      <li>Hacking labs on HackerDNA</li>
+      <li>Director of Outreach, BINFO club</li>
+      <li>Front desk associate, UW Advising (Mary Gates Hall)</li>
+      <li>Planning a campus events finder</li>
+    </ul>
+  </section>
+
+  <svg aria-hidden="true" width="49" height="49" viewBox="0 0 7.4 7.4" shape-rendering="crispEdges" class="sticker a-bob" style="left: 63%; top: 14px; rotate: 0deg; animation-delay: 0.00s"><rect x="3.35" y="0.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="3.35" y="1.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="2.35" y="2.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="3.35" y="2.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="4.35" y="2.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="0.35" y="3.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="1.35" y="3.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="2.35" y="3.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="3.35" y="3.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="4.35" y="3.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="5.35" y="3.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="6.35" y="3.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="2.35" y="4.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="3.35" y="4.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="4.35" y="4.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="3.35" y="5.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="3.35" y="6.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="3" y="0" width="1" height="1" fill="#FFE45C"></rect><rect x="3" y="1" width="1" height="1" fill="#FFE45C"></rect><rect x="2" y="2" width="1" height="1" fill="#FFE45C"></rect><rect x="3" y="2" width="1" height="1" fill="#FFE45C"></rect><rect x="4" y="2" width="1" height="1" fill="#FFE45C"></rect><rect x="0" y="3" width="1" height="1" fill="#FFE45C"></rect><rect x="1" y="3" width="1" height="1" fill="#FFE45C"></rect><rect x="2" y="3" width="1" height="1" fill="#FFE45C"></rect><rect x="3" y="3" width="1" height="1" fill="#FFFFFF"></rect><rect x="4" y="3" width="1" height="1" fill="#FFE45C"></rect><rect x="5" y="3" width="1" height="1" fill="#FFE45C"></rect><rect x="6" y="3" width="1" height="1" fill="#FFE45C"></rect><rect x="2" y="4" width="1" height="1" fill="#FFE45C"></rect><rect x="3" y="4" width="1" height="1" fill="#FFE45C"></rect><rect x="4" y="4" width="1" height="1" fill="#FFE45C"></rect><rect x="3" y="5" width="1" height="1" fill="#FFE45C"></rect><rect x="3" y="6" width="1" height="1" fill="#FFE45C"></rect></svg>
+  <svg aria-hidden="true" width="72" height="48" viewBox="0 0 9.4 6.4" shape-rendering="crispEdges" class="sticker a-twinkle" style="left: 91%; top: 40px; rotate: 8deg; animation-delay: 0.37s"><rect x="2.35" y="0.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="3.35" y="0.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="5.35" y="0.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="6.35" y="0.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="1.35" y="1.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="2.35" y="1.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="3.35" y="1.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="4.35" y="1.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="5.35" y="1.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="6.35" y="1.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="7.35" y="1.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="1.35" y="2.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="2.35" y="2.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="3.35" y="2.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="4.35" y="2.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="5.35" y="2.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="6.35" y="2.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="7.35" y="2.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="2.35" y="3.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="3.35" y="3.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="4.35" y="3.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="5.35" y="3.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="6.35" y="3.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="3.35" y="4.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="4.35" y="4.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="5.35" y="4.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="4.35" y="5.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="2" y="0" width="1" height="1" fill="#FF9ECF"></rect><rect x="3" y="0" width="1" height="1" fill="#FF9ECF"></rect><rect x="5" y="0" width="1" height="1" fill="#FF9ECF"></rect><rect x="6" y="0" width="1" height="1" fill="#FF9ECF"></rect><rect x="1" y="1" width="1" height="1" fill="#FF9ECF"></rect><rect x="2" y="1" width="1" height="1" fill="#FFFFFF"></rect><rect x="3" y="1" width="1" height="1" fill="#FF9ECF"></rect><rect x="4" y="1" width="1" height="1" fill="#FF9ECF"></rect><rect x="5" y="1" width="1" height="1" fill="#FF9ECF"></rect><rect x="6" y="1" width="1" height="1" fill="#FF9ECF"></rect><rect x="7" y="1" width="1" height="1" fill="#FF9ECF"></rect><rect x="1" y="2" width="1" height="1" fill="#FF9ECF"></rect><rect x="2" y="2" width="1" height="1" fill="#FF9ECF"></rect><rect x="3" y="2" width="1" height="1" fill="#FF9ECF"></rect><rect x="4" y="2" width="1" height="1" fill="#FF9ECF"></rect><rect x="5" y="2" width="1" height="1" fill="#FF9ECF"></rect><rect x="6" y="2" width="1" height="1" fill="#FF9ECF"></rect><rect x="7" y="2" width="1" height="1" fill="#FF9ECF"></rect><rect x="2" y="3" width="1" height="1" fill="#FF9ECF"></rect><rect x="3" y="3" width="1" height="1" fill="#FF9ECF"></rect><rect x="4" y="3" width="1" height="1" fill="#FF9ECF"></rect><rect x="5" y="3" width="1" height="1" fill="#FF9ECF"></rect><rect x="6" y="3" width="1" height="1" fill="#FF9ECF"></rect><rect x="3" y="4" width="1" height="1" fill="#FF9ECF"></rect><rect x="4" y="4" width="1" height="1" fill="#FF9ECF"></rect><rect x="5" y="4" width="1" height="1" fill="#FF9ECF"></rect><rect x="4" y="5" width="1" height="1" fill="#FF9ECF"></rect></svg>
+  <svg aria-hidden="true" width="54" height="42" viewBox="0 0 9.4 7.4" shape-rendering="crispEdges" class="sticker a-pulse" style="left: 64%; top: 470px; rotate: -10deg; animation-delay: 0.74s"><rect x="4.35" y="0.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="3.35" y="1.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="4.35" y="1.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="5.35" y="1.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="0.35" y="2.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="1.35" y="2.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="2.35" y="2.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="3.35" y="2.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="4.35" y="2.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="5.35" y="2.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="6.35" y="2.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="7.35" y="2.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="8.35" y="2.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="1.35" y="3.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="2.35" y="3.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="3.35" y="3.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="4.35" y="3.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="5.35" y="3.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="6.35" y="3.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="7.35" y="3.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="2.35" y="4.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="3.35" y="4.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="4.35" y="4.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="5.35" y="4.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="6.35" y="4.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="1.35" y="5.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="2.35" y="5.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="3.35" y="5.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="5.35" y="5.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="6.35" y="5.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="7.35" y="5.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="1.35" y="6.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="7.35" y="6.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="4" y="0" width="1" height="1" fill="#FFE45C"></rect><rect x="3" y="1" width="1" height="1" fill="#FFE45C"></rect><rect x="4" y="1" width="1" height="1" fill="#FFE45C"></rect><rect x="5" y="1" width="1" height="1" fill="#FFE45C"></rect><rect x="0" y="2" width="1" height="1" fill="#FFE45C"></rect><rect x="1" y="2" width="1" height="1" fill="#FFE45C"></rect><rect x="2" y="2" width="1" height="1" fill="#FFE45C"></rect><rect x="3" y="2" width="1" height="1" fill="#FFE45C"></rect><rect x="4" y="2" width="1" height="1" fill="#FFE45C"></rect><rect x="5" y="2" width="1" height="1" fill="#FFE45C"></rect><rect x="6" y="2" width="1" height="1" fill="#FFE45C"></rect><rect x="7" y="2" width="1" height="1" fill="#FFE45C"></rect><rect x="8" y="2" width="1" height="1" fill="#FFE45C"></rect><rect x="1" y="3" width="1" height="1" fill="#FFE45C"></rect><rect x="2" y="3" width="1" height="1" fill="#FFE45C"></rect><rect x="3" y="3" width="1" height="1" fill="#FFE45C"></rect><rect x="4" y="3" width="1" height="1" fill="#FFFFFF"></rect><rect x="5" y="3" width="1" height="1" fill="#FFE45C"></rect><rect x="6" y="3" width="1" height="1" fill="#FFE45C"></rect><rect x="7" y="3" width="1" height="1" fill="#FFE45C"></rect><rect x="2" y="4" width="1" height="1" fill="#FFE45C"></rect><rect x="3" y="4" width="1" height="1" fill="#FFE45C"></rect><rect x="4" y="4" width="1" height="1" fill="#FFE45C"></rect><rect x="5" y="4" width="1" height="1" fill="#FFE45C"></rect><rect x="6" y="4" width="1" height="1" fill="#FFE45C"></rect><rect x="1" y="5" width="1" height="1" fill="#FFE45C"></rect><rect x="2" y="5" width="1" height="1" fill="#FFE45C"></rect><rect x="3" y="5" width="1" height="1" fill="#FFE45C"></rect><rect x="5" y="5" width="1" height="1" fill="#FFE45C"></rect><rect x="6" y="5" width="1" height="1" fill="#FFE45C"></rect><rect x="7" y="5" width="1" height="1" fill="#FFE45C"></rect><rect x="1" y="6" width="1" height="1" fill="#FFE45C"></rect><rect x="7" y="6" width="1" height="1" fill="#FFE45C"></rect></svg>
+  <svg aria-hidden="true" width="72" height="56" viewBox="0 0 9.4 7.4" shape-rendering="crispEdges" class="sticker a-flutter" style="left: 91%; top: 448px; rotate: -8deg; animation-delay: 1.11s"><rect x="0.35" y="0.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="1.35" y="0.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="7.35" y="0.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="8.35" y="0.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="0.35" y="1.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="1.35" y="1.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="2.35" y="1.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="6.35" y="1.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="7.35" y="1.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="8.35" y="1.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="0.35" y="2.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="1.35" y="2.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="2.35" y="2.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="3.35" y="2.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="4.35" y="2.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="5.35" y="2.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="6.35" y="2.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="7.35" y="2.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="8.35" y="2.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="1.35" y="3.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="2.35" y="3.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="3.35" y="3.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="4.35" y="3.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="5.35" y="3.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="6.35" y="3.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="7.35" y="3.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="2.35" y="4.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="3.35" y="4.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="4.35" y="4.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="5.35" y="4.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="6.35" y="4.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="1.35" y="5.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="2.35" y="5.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="3.35" y="5.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="4.35" y="5.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="5.35" y="5.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="6.35" y="5.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="7.35" y="5.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="1.35" y="6.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="2.35" y="6.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="6.35" y="6.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="7.35" y="6.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="0" y="0" width="1" height="1" fill="#C9A7FF"></rect><rect x="1" y="0" width="1" height="1" fill="#C9A7FF"></rect><rect x="7" y="0" width="1" height="1" fill="#C9A7FF"></rect><rect x="8" y="0" width="1" height="1" fill="#C9A7FF"></rect><rect x="0" y="1" width="1" height="1" fill="#C9A7FF"></rect><rect x="1" y="1" width="1" height="1" fill="#FFFFFF"></rect><rect x="2" y="1" width="1" height="1" fill="#C9A7FF"></rect><rect x="6" y="1" width="1" height="1" fill="#C9A7FF"></rect><rect x="7" y="1" width="1" height="1" fill="#FFFFFF"></rect><rect x="8" y="1" width="1" height="1" fill="#C9A7FF"></rect><rect x="0" y="2" width="1" height="1" fill="#C9A7FF"></rect><rect x="1" y="2" width="1" height="1" fill="#C9A7FF"></rect><rect x="2" y="2" width="1" height="1" fill="#C9A7FF"></rect><rect x="3" y="2" width="1" height="1" fill="#C9A7FF"></rect><rect x="4" y="2" width="1" height="1" fill="#1C0A2B"></rect><rect x="5" y="2" width="1" height="1" fill="#C9A7FF"></rect><rect x="6" y="2" width="1" height="1" fill="#C9A7FF"></rect><rect x="7" y="2" width="1" height="1" fill="#C9A7FF"></rect><rect x="8" y="2" width="1" height="1" fill="#C9A7FF"></rect><rect x="1" y="3" width="1" height="1" fill="#C9A7FF"></rect><rect x="2" y="3" width="1" height="1" fill="#C9A7FF"></rect><rect x="3" y="3" width="1" height="1" fill="#C9A7FF"></rect><rect x="4" y="3" width="1" height="1" fill="#1C0A2B"></rect><rect x="5" y="3" width="1" height="1" fill="#C9A7FF"></rect><rect x="6" y="3" width="1" height="1" fill="#C9A7FF"></rect><rect x="7" y="3" width="1" height="1" fill="#C9A7FF"></rect><rect x="2" y="4" width="1" height="1" fill="#C9A7FF"></rect><rect x="3" y="4" width="1" height="1" fill="#C9A7FF"></rect><rect x="4" y="4" width="1" height="1" fill="#1C0A2B"></rect><rect x="5" y="4" width="1" height="1" fill="#C9A7FF"></rect><rect x="6" y="4" width="1" height="1" fill="#C9A7FF"></rect><rect x="1" y="5" width="1" height="1" fill="#FFE45C"></rect><rect x="2" y="5" width="1" height="1" fill="#FFE45C"></rect><rect x="3" y="5" width="1" height="1" fill="#C9A7FF"></rect><rect x="4" y="5" width="1" height="1" fill="#1C0A2B"></rect><rect x="5" y="5" width="1" height="1" fill="#C9A7FF"></rect><rect x="6" y="5" width="1" height="1" fill="#FFE45C"></rect><rect x="7" y="5" width="1" height="1" fill="#FFE45C"></rect><rect x="1" y="6" width="1" height="1" fill="#FFE45C"></rect><rect x="2" y="6" width="1" height="1" fill="#FFE45C"></rect><rect x="6" y="6" width="1" height="1" fill="#FFE45C"></rect><rect x="7" y="6" width="1" height="1" fill="#FFE45C"></rect></svg>
+  <svg aria-hidden="true" width="54" height="36" viewBox="0 0 9.4 6.4" shape-rendering="crispEdges" class="sticker a-bob" style="left: 22%; top: 770px; rotate: -6deg; animation-delay: 1.48s"><rect x="2.35" y="0.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="3.35" y="0.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="5.35" y="0.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="6.35" y="0.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="1.35" y="1.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="2.35" y="1.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="3.35" y="1.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="4.35" y="1.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="5.35" y="1.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="6.35" y="1.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="7.35" y="1.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="1.35" y="2.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="2.35" y="2.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="3.35" y="2.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="4.35" y="2.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="5.35" y="2.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="6.35" y="2.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="7.35" y="2.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="2.35" y="3.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="3.35" y="3.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="4.35" y="3.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="5.35" y="3.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="6.35" y="3.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="3.35" y="4.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="4.35" y="4.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="5.35" y="4.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="4.35" y="5.35" width="1" height="1" fill="#1C0A2B"></rect><rect x="2" y="0" width="1" height="1" fill="#FFE45C"></rect><rect x="3" y="0" width="1" height="1" fill="#FFE45C"></rect><rect x="5" y="0" width="1" height="1" fill="#FFE45C"></rect><rect x="6" y="0" width="1" height="1" fill="#FFE45C"></rect><rect x="1" y="1" width="1" height="1" fill="#FFE45C"></rect><rect x="2" y="1" width="1" height="1" fill="#FFFFFF"></rect><rect x="3" y="1" width="1" height="1" fill="#FFE45C"></rect><rect x="4" y="1" width="1" height="1" fill="#FFE45C"></rect><rect x="5" y="1" width="1" height="1" fill="#FFE45C"></rect><rect x="6" y="1" width="1" height="1" fill="#FFE45C"></rect><rect x="7" y="1" width="1" height="1" fill="#FFE45C"></rect><rect x="1" y="2" width="1" height="1" fill="#FFE45C"></rect><rect x="2" y="2" width="1" height="1" fill="#FFE45C"></rect><rect x="3" y="2" width="1" height="1" fill="#FFE45C"></rect><rect x="4" y="2" width="1" height="1" fill="#FFE45C"></rect><rect x="5" y="2" width="1" height="1" fill="#FFE45C"></rect><rect x="6" y="2" width="1" height="1" fill="#FFE45C"></rect><rect x="7" y="2" width="1" height="1" fill="#FFE45C"></rect><rect x="2" y="3" width="1" height="1" fill="#FFE45C"></rect><rect x="3" y="3" width="1" height="1" fill="#FFE45C"></rect><rect x="4" y="3" width="1" height="1" fill="#FFE45C"></rect><rect x="5" y="3" width="1" height="1" fill="#FFE45C"></rect><rect x="6" y="3" width="1" height="1" fill="#FFE45C"></rect><rect x="3" y="4" width="1" height="1" fill="#FFE45C"></rect><rect x="4" y="4" width="1" height="1" fill="#FFE45C"></rect><rect x="5" y="4" width="1" height="1" fill="#FFE45C"></rect><rect x="4" y="5" width="1" height="1" fill="#FFE45C"></rect></svg>
+</main>
+
+<!-- ================= WINDOWS (pages) ================= -->
+<div class="layer" id="layer" hidden>
+
+  <!-- ABOUT ME -->
+  <section class="page win" id="win-about" hidden aria-labelledby="h-about" style="box-shadow:10px 10px 0 var(--pink)">
+    <div class="bar" style="background:var(--pink)"><span class="wt">about_me — id_card.exe</span><span class="close-hint a-nudge">close window →</span><a class="x" href="#desktop" aria-label="Close and go back to the desktop">✕</a></div>
+    <div class="body about">
+      <div class="idcard">
+        <div class="photo">photo coming soon ♡</div>
+        <dl>
+          <div><dt>NAME</dt><dd>Husna</dd></div>
+          <div><dt>MAJOR</dt><dd>Informatics, UW iSchool</dd></div>
+          <div><dt>BASED IN</dt><dd>Seattle, WA</dd></div>
+          <div><dt>SPEAKS</dt><dd>English · Kiswahili</dd></div>
+          <div><dt style="color:var(--plum)">GRAD</dt><dd>June 2029</dd></div>
+        </dl>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <div class="kicker">husna@uw:~$ cat about_me.txt</div>
+        <h1 id="h-about">hi, I'm Husna <span class="cursor a-blink" style="height:40px;width:14px;border:2px solid var(--ink)"></span></h1>
+        <p class="lead" style="margin:0">I'm an Informatics student at the University of Washington Information School. I care about two things: making information easier for everyone to find and use, and keeping people's information safe. Outside class, I'm Director of Outreach for the BINFO club, work the front desk at UW Advising in Mary Gates Hall, and practice ethical hacking in self-paced labs.</p>
+        <p class="lead" style="margin:0;color:var(--muted)">What pulled me into tech? Mostly curiosity: I love figuring out how things work and how to make them work better for people.</p>
+        <div class="grid2" style="margin-top:4px">
+          <div class="card mission" style="background:var(--yellow)"><span class="px" style="font-size:22px">mission_01</span><b>Accessible information</b><span style="font-size:15px">Designing tools and systems that help people find what they need, whoever they are.</span></div>
+          <div class="card mission" style="background:var(--lav-lt)"><span class="px" style="font-size:22px">mission_02</span><b>Secure information</b><span style="font-size:15px">Learning cybersecurity to protect the personal data people trust systems with.</span></div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:6px">
+          <span class="px" style="font-size:22px;color:var(--muted)">fun_facts:</span>
+          <span class="chip">plays field hockey</span><span class="chip">proudly Kenyan</span><span class="chip">Greek mythology fan</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="page win" id="win-projects" hidden aria-labelledby="h-projects" style="box-shadow:10px 10px 0 var(--yellow)">
+    <div class="bar" style="background:var(--yellow)"><span class="wt">projects — my_projects/</span><span class="close-hint a-nudge">close window →</span><a class="x" href="#desktop" aria-label="Close and go back to the desktop">✕</a></div>
+    <div class="body">
+      <div class="kicker">husna@uw:~$ ls ./projects</div>
+      <h1 id="h-projects">projects</h1>
+      <p class="lead">Things I'm building and learning, from early ideas to hands-on practice.</p>
+      <div class="grid3" style="margin-top:20px">
+        <article class="card proj">
+          <div class="thumb" style="background:var(--pink-lt)">
+            <div class="card px" style="height:28px;display:flex;align-items:center;padding:0 8px;font-size:18px;color:var(--muted)">⌕ happening now…</div>
+            <div class="card" style="height:30px;display:flex;align-items:center;gap:8px;padding:0 8px;font-size:12px"><span style="width:10px;height:10px;background:var(--yellow);border:1.5px solid var(--ink)"></span>club meeting · starts in 10 min</div>
+            <div class="card" style="height:30px;display:flex;align-items:center;gap:8px;padding:0 8px;font-size:12px"><span style="width:10px;height:10px;background:var(--lav);border:1.5px solid var(--ink)"></span>study night · happening now</div>
+          </div>
+          <div class="in">
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><h2>Campus Events Finder</h2><span class="tag y">concept</span></div>
+            <p style="margin:0;font-size:15px;line-height:1.5">A site where student clubs post their events and students search for what's happening on campus right now.</p>
+            <ul style="margin:0;padding-left:18px;font-size:14px;line-height:1.6"><li>Clubs add their own events</li><li>Search what's on right now</li></ul>
+            <div class="px" style="font-size:19px;color:var(--muted)">status: planning a first prototype</div>
+          </div>
+        </article>
+        <article class="card proj" style="box-shadow:6px 6px 0 var(--lav)">
+          <div class="thumb px" style="background:var(--plum);color:#EBDDF7;font-size:19px;line-height:1.3;gap:0">
+            <div><span class="prompt">$</span> ./start_lab</div><div>&gt; target: practice_lab</div><div>&gt; scanning… <span style="color:var(--pink)">found 1 flag</span></div><div><span class="prompt">$</span><span class="cursor a-blink" style="width:9px;height:17px"></span></div>
+          </div>
+          <div class="in">
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><h2>Hacking Labs</h2><span class="tag l">ongoing</span></div>
+            <p style="margin:0;font-size:15px;line-height:1.5">Self-paced, hands-on cybersecurity labs on HackerDNA, where I practice ethical hacking in safe training environments.</p>
+            <!-- EDIT: add lab topics here later, e.g. <span class="chip">web security</span> -->
+            <div class="px" style="font-size:19px;color:var(--muted)">status: learning one lab at a time</div>
+          </div>
+        </article>
+        <article class="card proj soon">
+          <svg width="64" height="56" viewBox="0 0 16 14" aria-hidden="true" shape-rendering="crispEdges"><rect x="0.5" y="0.5" width="15" height="9.5" fill="#FFE45C" stroke="#1C0A2B" stroke-width="0.6"></rect><rect x="2" y="2" width="12" height="6.5" fill="#2A1240"></rect><rect x="3" y="3" width="3" height="0.8" fill="#FF9ECF"></rect><rect x="3" y="4.8" width="5" height="0.8" fill="#FFFFFF"></rect><rect x="3" y="6.5" width="1.2" height="1.2" fill="#FFE45C"></rect><rect x="6.5" y="10" width="3" height="2" fill="#F2C500" stroke="#1C0A2B" stroke-width="0.5"></rect><rect x="3.5" y="12" width="9" height="1.5" fill="#FFE45C" stroke="#1C0A2B" stroke-width="0.5"></rect></svg>
+          <div class="px" style="font-size:26px">next_project.exe</div>
+          <div class="loadbar"><span class="a-load" style="width:35%"></span></div>
+          <div style="font-size:15px;max-width:240px">loading… new projects land here as I build them.</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="page win" id="win-experience" hidden aria-labelledby="h-exp" style="box-shadow:10px 10px 0 var(--lav-dk)">
+    <div class="bar" style="background:var(--lav-dk)"><span class="wt">experience — work_history.log</span><span class="close-hint a-nudge">close window →</span><a class="x" href="#desktop" aria-label="Close and go back to the desktop">✕</a></div>
+    <div class="body">
+      <div style="display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap">
+        <div><div class="kicker">husna@uw:~$ cat work_history.log</div><h1 id="h-exp">experience</h1></div>
+        <div style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap"><span class="tag y">leadership</span><span class="tag p">work</span><span class="tag l">volunteer</span></div>
+      </div>
+      <ol class="log">
+        <li class="card" style="box-shadow:5px 5px 0 var(--yellow)"><div class="when">Nov 2026 – now<br><span style="color:var(--muted)">★ new role</span></div><div><h2>Director of Outreach</h2><div class="org">BINFO club · University of Washington</div><p>Strengthening BINFO's relationships with students, campus organizations and community partners, and creating opportunities that support and empower our members.</p></div><span class="tag y">leadership</span></li>
+        <li class="card" style="box-shadow:5px 5px 0 var(--pink)"><div class="when">Sep 2026 – now</div><div><h2>Front Desk Student Associate</h2><div class="org">UW Advising · Mary Gates Hall</div><p>Greet and check in students for advising appointments, manage scheduling and answer the office's emails.</p></div><span class="tag p">work</span></li>
+        <li class="card" style="box-shadow:5px 5px 0 var(--yellow)"><div class="when">2025 – 2026</div><div><h2>ASUW Senator, Community Advisory Liaison</h2><div class="org">ASUW Student Senate · City–University Community Advisory Committee</div><p>Reported new projects and their progress from the committee back to the Senate, and brought student concerns to the committee.</p></div><span class="tag y">leadership</span></li>
+        <li class="card" style="box-shadow:5px 5px 0 var(--lav-lt)"><div class="when">2024 – 2025</div><div><h2>Hospital Volunteer</h2><div class="org">MultiCare · Mother Baby Unit, Tacoma</div><p>Volunteered four-hour Saturday shifts on the unit for three months.</p></div><span class="tag l">volunteer</span></li>
+        <li class="card" style="box-shadow:5px 5px 0 var(--lav-lt)"><div class="when">2024</div><div><h2>Phlebotomy Competitor</h2><div class="org">HOSA · Washington State Conference</div></div><span class="tag l">competition</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="page win" id="win-skills" hidden aria-labelledby="h-skills" style="width:min(1040px,100%)">
+    <div class="bar" style="background:var(--pink)"><span class="wt">skills — toolkit.exe</span><span class="close-hint a-nudge">close window →</span><a class="x" href="#desktop" aria-label="Close and go back to the desktop">✕</a></div>
+    <div class="body">
+      <div class="kicker">husna@uw:~$ ./toolkit --list</div>
+      <h1 id="h-skills">skills</h1>
+      <div class="grid2" style="margin-top:20px">
+        <div class="card skill" style="box-shadow:6px 6px 0 var(--yellow)"><div class="bar y">data.exe</div><div class="chips"><span class="chip">R</span><span class="chip">tidyverse</span><span class="chip">ggplot2</span><span class="chip">R Markdown</span></div></div>
+        <div class="card skill" style="box-shadow:6px 6px 0 var(--lav)"><div class="bar" style="background:var(--lav)">security.exe</div><div class="chips"><span class="chip">Ethical hacking labs (HackerDNA)</span></div></div>
+        <div class="card skill" style="box-shadow:6px 6px 0 var(--pink)"><div class="bar p">people.exe</div><div class="chips"><span class="chip">Outreach &amp; partnerships</span><span class="chip">Front desk &amp; scheduling</span><span class="chip">Professional email</span><span class="chip">Reporting to student government</span></div></div>
+        <div class="card skill" style="box-shadow:6px 6px 0 var(--paper)"><div class="bar" style="background:var(--paper)">languages.exe</div><div class="chips"><span class="chip">English · fluent</span><span class="chip">Kiswahili · fluent</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESUME -->
+  <section class="page win" id="win-resume" hidden aria-labelledby="h-resume" style="width:min(1000px,100%);box-shadow:10px 10px 0 var(--lav-dk)">
+    <div class="bar" style="background:var(--lav-dk)"><span class="wt">resume.pdf — viewer</span><span class="close-hint a-nudge">close window →</span><a class="x" href="#desktop" aria-label="Close and go back to the desktop">✕</a></div>
+    <div class="body resume">
+      <div class="paperdoc">
+        <h3>HUSNA CHEPKEMBOI</h3>
+        <div style="font-size:12px;color:var(--muted);margin-top:2px">Seattle, WA · linkedin.com/in/husna-chepkemboi-64349144a · github.com/cupidsarrow-coder</div>
+        <div class="sec"><b>EDUCATION</b><div class="ln"><span>University of Washington, Informatics (iSchool)</span><span>exp. June 2029</span></div></div><div class="sec"><b>LEADERSHIP</b><div class="ln"><span>Director of Outreach, BINFO club</span><span>2026 – now</span></div><div class="ln"><span>ASUW Senator, Community Advisory Liaison</span><span>2025 – 2026</span></div></div><div class="sec"><b>EXPERIENCE</b><div class="ln"><span>Front Desk Student Associate, UW Advising</span><span>2026 – now</span></div><div class="ln"><span>Hospital Volunteer, MultiCare Mother Baby Unit</span><span>2024 – 2025</span></div><div class="ln"><span>Phlebotomy Competitor, HOSA WA State</span><span>2024</span></div></div><div class="sec"><b>PROJECTS</b><div class="ln"><span>Hacking labs, HackerDNA</span><span>ongoing</span></div><div class="ln"><span>Campus Events Finder</span><span>concept</span></div></div><div class="sec"><b>SKILLS</b><div class="ln"><span>R · tidyverse · ggplot2 · R Markdown</span><span>data</span></div><div class="ln"><span>English · Kiswahili</span><span>languages</span></div></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:18px;padding-top:8px">
+        <div class="kicker">husna@uw:~$ open resume.pdf</div>
+        <h1 id="h-resume">resume</h1>
+        <p class="lead" style="margin:0">A one-page snapshot of my education, leadership and experience.</p>
+        <!-- EDIT: put your resume file next to this page, named resume.pdf, and this button will open it -->
+        <a class="btn" href="resume.pdf" target="_blank" rel="noopener" style="align-self:flex-start">⬇ open resume.pdf</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="page win" id="win-contact" hidden aria-labelledby="h-contact" style="width:min(840px,100%)">
+    <div class="bar" style="background:var(--pink)"><span class="wt">contact — flip_phone.app</span><span class="close-hint a-nudge">close window →</span><a class="x" href="#desktop" aria-label="Close and go back to the desktop">✕</a></div>
+    <div class="body">
+      <div class="kicker">husna@uw:~$ ./say_hi</div>
+      <h1 id="h-contact">let's connect!</h1>
+      <p class="lead">I'm looking for Summer 2027 internships in data science, cybersecurity, UX and health data. Reach out anytime.</p>
+      <div class="links">
+        <a class="card link" href="https://www.linkedin.com/in/husna-chepkemboi-64349144a/" target="_blank" rel="noopener" style="box-shadow:5px 5px 0 var(--pink)"><span class="badge p">in</span><span class="t"><span class="px">linkedin</span><b>linkedin.com/in/husna-chepkemboi-64349144a</b></span><span class="px" style="margin-left:auto;font-size:26px">→</span></a>
+        <a class="card link" href="https://github.com/cupidsarrow-coder" target="_blank" rel="noopener" style="box-shadow:5px 5px 0 var(--lav)"><span class="badge" style="background:var(--lav)">gh</span><span class="t"><span class="px">github</span><b>github.com/cupidsarrow-coder</b></span><span class="px" style="margin-left:auto;font-size:26px">→</span></a>
+      </div>
+      <div class="tag p" style="margin-top:20px;padding:8px 14px;font-size:22px">status: open to Summer 2027 internships ✦</div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= TASKBAR ================= -->
+<footer class="taskbar">
+  <a class="start" href="#desktop">▶ desktop</a>
+  <span class="chip-open" id="openChip" hidden></span>
+  <span class="music-hint a-nudge"><span>♪ turn on some lofi</span> →</span>
+  <div class="player" id="player">
+    <button class="play" id="playBtn" type="button" aria-label="Play calm lofi music" aria-pressed="false">▶</button>
+    <span class="np"><span class="px">♪ now_playing</span><b>lofi.exe</b></span>
+    <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  </div>
+</footer>
+
+<script>
+{
+/* ===== A. NAVIGATION: the part after # in the address picks what you see ===== */
+const pages = ['about','projects','experience','skills','resume','contact'];
+const labels = {about:'about_me',projects:'projects',experience:'experience',skills:'skills',resume:'resume.pdf',contact:'contact'};
+const boot = document.getElementById('boot');
+const layer = document.getElementById('layer');
+const chip = document.getElementById('openChip');
+
+function show(){
+  const name = location.hash.slice(1);
+  boot.hidden = name !== '';                       // no hash = show the cover page
+  const open = pages.includes(name) ? name : null;
+  layer.hidden = !open;
+  pages.forEach(p => document.getElementById('win-'+p).hidden = p !== open);
+  document.body.classList.toggle('has-window', !!open);
+  chip.hidden = !open;
+  chip.textContent = open ? labels[open] : '';
+  if (open){ const h = document.querySelector('#win-'+open+' h1'); h.setAttribute('tabindex','-1'); h.focus({preventScroll:true}); }
+  layer.scrollTop = 0;
+  if (!open) window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', show);
+show();
+
+/* Esc closes a window; clicking the dim area around a window closes it too */
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !layer.hidden) location.hash = 'desktop'; });
+layer.addEventListener('click', e => { if (e.target === layer) location.hash = 'desktop'; });
+
+/* ===== B. CLOCK in the menu bar ===== */
+const clock = document.getElementById('clock');
+const tick = () => clock.textContent = new Date().toLocaleTimeString([], {hour:'numeric', minute:'2-digit'});
+tick(); setInterval(tick, 30000);
+
+/* ===== C. MUSIC: a calm lofi loop made with code (Web Audio) =====
+   To use a real song instead: put song.mp3 next to this file, add
+   <audio id="song" src="song.mp3" loop></audio> to the page, and call
+   song.play() / song.pause() in the button handler below. */
+let ctx, master, timer, nextBar = 0, barIndex = 0, playing = false;
+const BPM = 76, BEAT = 60 / BPM, BAR = BEAT * 4;
+const chords = [            // notes in Hz: Fmaj7, Em7, Dm7, Cmaj7
+  [174.6, 220.0, 261.6, 329.6],
+  [164.8, 196.0, 246.9, 293.7],
+  [146.8, 174.6, 220.0, 261.6],
+  [130.8, 164.8, 196.0, 246.9]
+];
+function setup(){
+  ctx = new (window.AudioContext || window.webkitAudioContext)();
+  const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1400;
+  master = ctx.createGain(); master.gain.value = 0.22;
+  master.connect(lp); lp.connect(ctx.destination);
+}
+function pad(freq, t){
+  [-6, 6].forEach(detune => {
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = 'triangle'; o.frequency.value = freq; o.detune.value = detune;
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(0.09, t + 0.4);
+    g.gain.linearRampToValueAtTime(0.06, t + BAR * 0.6);
+    g.gain.linearRampToValueAtTime(0, t + BAR + 0.3);
+    o.connect(g); g.connect(master); o.start(t); o.stop(t + BAR + 0.4);
+  });
+}
+function kick(t){
+  const o = ctx.createOscillator(), g = ctx.createGain();
+  o.frequency.setValueAtTime(110, t); o.frequency.exponentialRampToValueAtTime(42, t + 0.25);
+  g.gain.setValueAtTime(0.5, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.35);
+  o.connect(g); g.connect(master); o.start(t); o.stop(t + 0.4);
+}
+function hat(t, vol){
+  const buf = ctx.createBuffer(1, ctx.sampleRate * 0.05, ctx.sampleRate), d = buf.getChannelData(0);
+  for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  const s = ctx.createBufferSource(), hp = ctx.createBiquadFilter(), g = ctx.createGain();
+  s.buffer = buf; hp.type = 'highpass'; hp.frequency.value = 6000; g.gain.value = vol;
+  s.connect(hp); hp.connect(g); g.connect(master); s.start(t);
+}
+function schedule(){
+  while (nextBar < ctx.currentTime + 0.5){
+    const chord = chords[barIndex % chords.length];
+    chord.forEach(f => pad(f, nextBar));
+    kick(nextBar); kick(nextBar + BEAT * 2.5);
+    for (let b = 0; b < 8; b++) hat(nextBar + b * BEAT / 2 + (b % 2 ? 0.03 : 0), b % 2 ? 0.05 : 0.08);
+    nextBar += BAR; barIndex++;
+  }
+}
+const btn = document.getElementById('playBtn'), player = document.getElementById('player');
+btn.addEventListener('click', async () => {
+  try {
+    if (!ctx) setup();
+    if (!playing){
+      await ctx.resume();
+      nextBar = ctx.currentTime + 0.1;
+      timer = setInterval(schedule, 100); schedule();
+    } else {
+      clearInterval(timer); await ctx.suspend();
+    }
+    playing = !playing;
+    player.classList.toggle('playing', playing);
+    btn.textContent = playing ? '❚❚' : '▶';
+    btn.setAttribute('aria-label', playing ? 'Pause music' : 'Play calm lofi music');
+    btn.setAttribute('aria-pressed', String(playing));
+  } catch (err) { btn.textContent = '✕'; }
+});
+}
+</script>
+</body>
+</html>
